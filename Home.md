@@ -11,7 +11,7 @@ El proyecto _SmartRefill_ consiste en el desarrollo de un dispensador de agua in
 
 ## Sensores y actuadores empleados
 ### Sensores
-- HC-SR04 Ultrasonic Ranger
+- Optical Proximity Detection
 - Water Sensor
 - LM35 Linear Temperature Sensor
 - Infrared Obstacle Avoidance Sensor
