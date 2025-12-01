@@ -1,0 +1,992 @@
+[
+    {
+        "id": "a06d8f7e32c021fd",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a935dd69ad96cac0",
+        "type": "mqtt in",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/WaterSensor",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "d07aaf079163a6e6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 360,
+        "wires": [
+            [
+                "cf28fecd0ce3ed17",
+                "6e739265627a6f72"
+            ]
+        ]
+    },
+    {
+        "id": "b1c54e580278c807",
+        "type": "openweathermap in",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "wtype": "current",
+        "lon": "",
+        "lat": "",
+        "city": "Santiago de Compostela",
+        "country": "Spain",
+        "language": "en",
+        "x": 170,
+        "y": 860,
+        "wires": [
+            [
+                "aef95f76420d84bf"
+            ]
+        ]
+    },
+    {
+        "id": "cf28fecd0ce3ed17",
+        "type": "ui-chart",
+        "z": "a06d8f7e32c021fd",
+        "group": "676b8a9b19630963",
+        "name": "",
+        "label": "topic",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "fecha",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "nivel de agua (%)",
+        "yAxisProperty": "payload.level",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "20",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 350,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4a7a3d6da991a71e",
+        "type": "inject",
+        "z": "a06d8f7e32c021fd",
+        "name": "WaterSensor timestamp",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 60,
+        "wires": [
+            [
+                "0fefae895dc8658f"
+            ]
+        ]
+    },
+    {
+        "id": "e7e25acf8035d42c",
+        "type": "inject",
+        "z": "a06d8f7e32c021fd",
+        "name": "Proximity timestamp",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 120,
+        "wires": [
+            [
+                "cfa43d8b4752211c"
+            ]
+        ]
+    },
+    {
+        "id": "35e16c84f8136b7b",
+        "type": "inject",
+        "z": "a06d8f7e32c021fd",
+        "name": "Obstacle timestamp",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 180,
+        "wires": [
+            [
+                "4ab115e9a6543c90"
+            ]
+        ]
+    },
+    {
+        "id": "38403b1f078673f9",
+        "type": "inject",
+        "z": "a06d8f7e32c021fd",
+        "name": "Temperature timestamp",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "3",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 240,
+        "wires": [
+            [
+                "b7680356be74c263"
+            ]
+        ]
+    },
+    {
+        "id": "0fefae895dc8658f",
+        "type": "function",
+        "z": "a06d8f7e32c021fd",
+        "name": "Sim Water",
+        "func": "let level =  100;\nlet drop = Math.random() * 4 - 3;\nlevel += drop;\nif (level < 0) level = 0;\nflow.set('level', level);\nmsg.payload = { level: level.toFixed(2) };\nmsg.topic = 'metrics/WaterSensor';\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 60,
+        "wires": [
+            [
+                "0da7384ff328079f"
+            ]
+        ]
+    },
+    {
+        "id": "cfa43d8b4752211c",
+        "type": "function",
+        "z": "a06d8f7e32c021fd",
+        "name": "Sim ALS Proximity",
+        "func": "let v = 800;\nv += Math.random() * 100;\nif (v < 200) v = 1023;\nflow.set('als', v);\nmsg.payload = { proximity: Math.round(v) };\nmsg.topic = 'metrics/ALS';\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 120,
+        "wires": [
+            [
+                "e24a3c26e19213c9"
+            ]
+        ]
+    },
+    {
+        "id": "4ab115e9a6543c90",
+        "type": "function",
+        "z": "a06d8f7e32c021fd",
+        "name": "Sim Obstacle",
+        "func": "let detect = Math.random() > 0.7 ? 1 : 0;\nmsg.payload = { obstacle: detect };\nmsg.topic = 'metrics/Obstacle';\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 180,
+        "wires": [
+            [
+                "3b8c7c1ca14a43e8"
+            ]
+        ]
+    },
+    {
+        "id": "b7680356be74c263",
+        "type": "function",
+        "z": "a06d8f7e32c021fd",
+        "name": "Sim Temperature",
+        "func": "let t = 15;\nt += (Math.random() - 0.5) * 0.5;\nflow.set('temp', t);\nmsg.payload = { temperature: t.toFixed(2) };\nmsg.topic = 'metrics/Temperature';\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 240,
+        "wires": [
+            [
+                "3ca17ecd4f6409c8"
+            ]
+        ]
+    },
+    {
+        "id": "0da7384ff328079f",
+        "type": "mqtt out",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/WaterSensor",
+        "qos": "",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d07aaf079163a6e6",
+        "x": 620,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "e24a3c26e19213c9",
+        "type": "mqtt out",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/Proximity",
+        "qos": "",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d07aaf079163a6e6",
+        "x": 610,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "3b8c7c1ca14a43e8",
+        "type": "mqtt out",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/Obstacle",
+        "qos": "",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d07aaf079163a6e6",
+        "x": 570,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "3ca17ecd4f6409c8",
+        "type": "mqtt out",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/Temperature",
+        "qos": "",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d07aaf079163a6e6",
+        "x": 640,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "6af6bbfbc5a5aad2",
+        "type": "ui-chart",
+        "z": "a06d8f7e32c021fd",
+        "group": "53bc51926ff826c4",
+        "name": "",
+        "label": "topic",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "fecha",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "proximidad (mm)",
+        "yAxisProperty": "payload.proximity",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "30",
+        "colors": [
+            "#2ec27e",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": "7",
+        "className": "",
+        "interpolation": "linear",
+        "x": 350,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "111a3a28df896601",
+        "type": "mqtt in",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/Proximity",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "d07aaf079163a6e6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 460,
+        "wires": [
+            [
+                "6af6bbfbc5a5aad2",
+                "57a22a04267b51c9"
+            ]
+        ]
+    },
+    {
+        "id": "af1f129a049d14f4",
+        "type": "ui-chart",
+        "z": "a06d8f7e32c021fd",
+        "group": "1d82c88207907010",
+        "name": "",
+        "label": "topic",
+        "order": 2,
+        "chartType": "bar",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "fecha",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "category",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "detección",
+        "yAxisProperty": "payload.obstacle",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "20",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 350,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3359011fecccdb15",
+        "type": "mqtt in",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/Obstacle",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "d07aaf079163a6e6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 560,
+        "wires": [
+            [
+                "af1f129a049d14f4",
+                "c35662c7bf22e407"
+            ]
+        ]
+    },
+    {
+        "id": "2c3e10c572098713",
+        "type": "ui-chart",
+        "z": "a06d8f7e32c021fd",
+        "group": "669fbaad27646081",
+        "name": "",
+        "label": "topic",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "fecha",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "temperatura (ºC)",
+        "yAxisProperty": "payload.temperature",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "40",
+        "colors": [
+            "#c01c28",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 370,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "da17d29d53d9c5d0",
+        "type": "mqtt in",
+        "z": "a06d8f7e32c021fd",
+        "name": "",
+        "topic": "metrics/Temperature",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "d07aaf079163a6e6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 720,
+        "wires": [
+            [
+                "2c3e10c572098713",
+                "94b2920f0e1df17d"
+            ]
+        ]
+    },
+    {
+        "id": "6e739265627a6f72",
+        "type": "ui-text",
+        "z": "a06d8f7e32c021fd",
+        "group": "676b8a9b19630963",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "Water Sensor",
+        "valueType": "str",
+        "x": 350,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "aef95f76420d84bf",
+        "type": "function",
+        "z": "a06d8f7e32c021fd",
+        "name": "Format Weather",
+        "func": "msg.payload = {\n  temp: msg.payload.tempc,\n  humidity: msg.payload.humidity,\n  sky: msg.payload.weather\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 860,
+        "wires": [
+            [
+                "9f5dadfea51eb604",
+                "52f813d7732e28b1",
+                "167dc4c8bf9d1235"
+            ]
+        ]
+    },
+    {
+        "id": "9f5dadfea51eb604",
+        "type": "ui-text",
+        "z": "a06d8f7e32c021fd",
+        "group": "1bb4fe9b9e9bf3e8",
+        "order": 1,
+        "width": "",
+        "height": "",
+        "name": "",
+        "label": "Temperatura (ºC): ",
+        "format": "{{msg.payload.temp}} ºC",
+        "layout": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.temp",
+        "valueType": "msg",
+        "x": 810,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "52f813d7732e28b1",
+        "type": "ui-text",
+        "z": "a06d8f7e32c021fd",
+        "group": "1bb4fe9b9e9bf3e8",
+        "order": 3,
+        "width": "",
+        "height": "",
+        "name": "",
+        "label": "Humedad (%): ",
+        "format": "{{msg.payload.humidity}}%",
+        "layout": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.humidity",
+        "valueType": "msg",
+        "x": 800,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "167dc4c8bf9d1235",
+        "type": "ui-text",
+        "z": "a06d8f7e32c021fd",
+        "group": "1bb4fe9b9e9bf3e8",
+        "order": 2,
+        "width": "",
+        "height": "",
+        "name": "",
+        "label": "Cielo: ",
+        "format": "{{msg.payload.sky}}",
+        "layout": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.sky",
+        "valueType": "msg",
+        "x": 770,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "57a22a04267b51c9",
+        "type": "ui-text",
+        "z": "a06d8f7e32c021fd",
+        "group": "53bc51926ff826c4",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "Proximity Sensor",
+        "valueType": "str",
+        "x": 350,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "c35662c7bf22e407",
+        "type": "ui-text",
+        "z": "a06d8f7e32c021fd",
+        "group": "1d82c88207907010",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "Obstacle Detection Sensor",
+        "valueType": "str",
+        "x": 350,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "94b2920f0e1df17d",
+        "type": "ui-text",
+        "z": "a06d8f7e32c021fd",
+        "group": "669fbaad27646081",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "",
+        "format": "{{msg.payload}}",
+        "layout": "col-center",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "Temperature Sensor",
+        "valueType": "str",
+        "x": 370,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "d07aaf079163a6e6",
+        "type": "mqtt-broker",
+        "name": "Sensores",
+        "broker": "test.mosquitto.org",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "676b8a9b19630963",
+        "type": "ui-group",
+        "name": "Water Sensor",
+        "page": "6dadc11059d83eea",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "53bc51926ff826c4",
+        "type": "ui-group",
+        "name": "Proximity",
+        "page": "6dadc11059d83eea",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "1d82c88207907010",
+        "type": "ui-group",
+        "name": "Obstacle",
+        "page": "6dadc11059d83eea",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "669fbaad27646081",
+        "type": "ui-group",
+        "name": "Temperature",
+        "page": "6dadc11059d83eea",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "1bb4fe9b9e9bf3e8",
+        "type": "ui-group",
+        "name": "Tiempo en Santiago de Compostela",
+        "page": "6dadc11059d83eea",
+        "width": 6,
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "6dadc11059d83eea",
+        "type": "ui-page",
+        "name": "Home",
+        "ui": "e883d2cc93dc2fb2",
+        "path": "/",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "7a491ca58e6ed299",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "e883d2cc93dc2fb2",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "7a491ca58e6ed299",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "db89b6a9f6c329c5",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-openweathermap": "1.0.1",
+            "@flowfuse/node-red-dashboard": "1.29.0"
+        }
+    }
+]
