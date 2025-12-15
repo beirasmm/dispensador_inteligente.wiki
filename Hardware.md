@@ -25,7 +25,7 @@ desde un dashboard remoto.
 
 ![PCB-nodo1](resources/pcb-nodo1.png)
 
-<alt="Placa_pruebas" src="https://github.com/user-attachments/assets/baf645ff-61fb-4521-90f3-f656a8165e67" />
+<img width="1500" height="650" alt="Placa_pruebas" src="https://github.com/user-attachments/assets/71a8529b-a14b-4859-b65e-ca40fa840f43" />
 
 ![Untitled Sketch_esquemático](https://github.com/user-attachments/assets/46a8b813-e4c4-4100-b22b-d00d2ee8e353)
 
