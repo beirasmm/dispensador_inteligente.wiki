@@ -25,6 +25,13 @@ desde un dashboard remoto.
 
 ![PCB-nodo1](resources/pcb-nodo1.png)
 
+<img width="1980" height="1824" alt="Placa_pruebas" src="https://github.com/user-attachments/assets/baf645ff-61fb-4521-90f3-f656a8165e67" />
+
+![Untitled Sketch_esquemático](https://github.com/user-attachments/assets/46a8b813-e4c4-4100-b22b-d00d2ee8e353)
+
+![Untitled Sketch_pcb](https://github.com/user-attachments/assets/5404b8e3-eb01-49ae-bd1d-6840ece7d3c7)
+
+
 
 ## 2. Montaje del hardware
 El montaje se realizó siguiendo los esquemas diseñados en Fritzing.
