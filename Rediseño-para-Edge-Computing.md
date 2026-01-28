@@ -6,7 +6,7 @@ Se desplegó un servidor  Mosquitto, en nuestro equipo local y se configuró par
 
 ### Nodo IoT 2
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/a24fbabd-4cef-4671-82cb-54f25c198e1c" />
-![WhatsApp Image 2026-01-28 at 9 40 19 PM](https://github.com/user-attachments/assets/9ae8990a-21f4-4389-9163-88e7bba0e04f)
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/c27a99b8-5314-4656-a245-868689c52b2f" />
 
 
 ### Nodo IoT 3
