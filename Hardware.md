@@ -54,8 +54,8 @@ desde un dashboard remoto.
 
 ## 2. Montaje del hardware
 El montaje se realizó siguiendo los esquemas diseñados en Fritzing.
-<!-- TODO: subir capturas -->
 
+![Construccion Nodo IoT2](https://github.com/user-attachments/assets/5f1d6a51-a370-4811-920f-c11e68456535)
 
 
 ## 3. Conexión de los nodos IoT con Node-RED mediante MQTT
