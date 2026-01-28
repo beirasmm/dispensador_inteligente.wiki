@@ -65,6 +65,3 @@ El montaje se realizó siguiendo los esquemas diseñados en Fritzing.
 ![Flujo de NODE-RED Nodo IoT1](resources/flow_water_proximity.png)
 <img width="1587" height="784" alt="image" src="https://github.com/user-attachments/assets/d553ef58-4620-41d8-8912-385c048dd36e" />
 
-
-## 4. Control de actuadores desde Node-RED
-<!-- TODO: subir capturas -->
