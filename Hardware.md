@@ -26,10 +26,10 @@ desde un dashboard remoto.
 ![PCB-nodo1](resources/pcb-nodo1.png)
 
 ### Nodo IoT 2
--ESP32-S3 Firebeetle 2
--Infrared O Avoidance
--Serbo SG90
--
+* ESP32-S3 Firebeetle 2
+* Infrared Obstacle Avoidance Sensor
+* 9G Servo Motor (SG90)
+
 
 **Esquemas de Fritzing**
 
@@ -40,14 +40,12 @@ desde un dashboard remoto.
 ![Untitled Sketch_pcb](https://github.com/user-attachments/assets/5404b8e3-eb01-49ae-bd1d-6840ece7d3c7)
 
 ### Nodo IoT 3
--ESP32-S3 Firebeetle 2
--ALS Proximity Sensor
--Passive Buzzer
--LED integrado
+* ESP32-S3 Firebeetle 2
+* LM35 Linear Temperature Sensor
+* Keyestudio 0802 LCD module
 
 **Esquemas de Fritzing**
 
-![alt](url)
 <img width="1486" height="824" alt="febded793819c0a298f31e95c686759c" src="https://github.com/user-attachments/assets/278dda05-587d-4c5d-a620-32146ca20e02" />
 <img width="1530" height="759" alt="8ab134e549173240ac025bc121f4e5da" src="https://github.com/user-attachments/assets/9c9c7f3f-fd7b-4af9-99eb-a477b6a5fe14" />
 <img width="1915" height="1054" alt="598505bc346eea2097a7fae313858754" src="https://github.com/user-attachments/assets/b79ba741-341e-49e7-96f2-a35729d7fdeb" />
