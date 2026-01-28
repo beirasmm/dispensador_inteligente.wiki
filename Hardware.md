@@ -26,10 +26,10 @@ desde un dashboard remoto.
 ![PCB-nodo1](resources/pcb-nodo1.png)
 
 ### Nodo IoT 2
-ESP32-S3 Firebeetle 2
-ALS Proximity Sensor
-Passive Buzzer
-LED integrado
+-ESP32-S3 Firebeetle 2
+-Infrared O Avoidance
+-Serbo SG90
+-
 
 **Esquemas de Fritzing**
 
@@ -40,10 +40,10 @@ LED integrado
 ![Untitled Sketch_pcb](https://github.com/user-attachments/assets/5404b8e3-eb01-49ae-bd1d-6840ece7d3c7)
 
 ### Nodo IoT 3
-ESP32-S3 Firebeetle 2
-ALS Proximity Sensor
-Passive Buzzer
-LED integrado
+-ESP32-S3 Firebeetle 2
+-ALS Proximity Sensor
+-Passive Buzzer
+-LED integrado
 
 **Esquemas de Fritzing**
 
