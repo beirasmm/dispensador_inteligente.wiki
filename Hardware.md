@@ -63,7 +63,7 @@ El montaje se realizó siguiendo los esquemas diseñados en Fritzing.
 
 ## 3. Conexión de los nodos IoT con Node-RED mediante MQTT
 ![Flujo de NODE-RED Nodo IoT1](resources/flow_water_proximity.png)
-<img width="1587" height="784" alt="image" src="https://github.com/user-attachments/assets/d553ef58-4620-41d8-8912-385c048dd36e" />
+
 
 <img width="936" height="512" alt="image" src="https://github.com/user-attachments/assets/e0c38aea-1cee-4f1f-bd5b-840bb8a4372a" />
 
