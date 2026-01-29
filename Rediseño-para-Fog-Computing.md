@@ -10,8 +10,8 @@ Para ello se configuraría la Raspberry Pi con una IP Fija brindada por el hotsp
 ### Nodo IoT 1
 
 ### Nodo IoT 2
-<img width="1640" height="700" alt="image" src="https://github.com/user-attachments/assets/b3965bfc-405c-4e75-b389-a10c092d7f67" />
-<img width="1098" height="623" alt="image" src="https://github.com/user-attachments/assets/3354f2a9-98aa-48fe-81a3-d2260491019a" />
+<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/b3965bfc-405c-4e75-b389-a10c092d7f67" />
+<img width="550" height="350" alt="image" src="https://github.com/user-attachments/assets/3354f2a9-98aa-48fe-81a3-d2260491019a" />
 
 
 ### Nodo IoT 3
