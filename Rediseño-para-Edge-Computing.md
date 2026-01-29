@@ -12,5 +12,6 @@ Se desplegó un servidor  Mosquitto, en nuestro equipo local y se configuró par
 
 
 ### Nodo IoT 3
-
+<img width="1225" height="755" alt="image" src="https://github.com/user-attachments/assets/b0f4c904-c0d1-4b49-8897-d1cf4d193f59" />
+<img width="380" height="180" alt="image" src="https://github.com/user-attachments/assets/8e4a7d03-f3a2-43e3-9341-6818821845bb" />
 
